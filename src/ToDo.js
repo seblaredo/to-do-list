@@ -7,6 +7,7 @@ class ToDo {
         this.dueDate = dueDate;
         this.notes = notes;
         this.complete = false;
+        this.ID = crypto.randomUUID();
     }
 
     set dueDate(date){
@@ -22,6 +23,14 @@ class ToDo {
 
     changeComplete(){
         this.complete = !this.complete;
+    }
+
+    deadlinePassed(){
+        if ((this._dueDate - new Date()) < 0){
+            return true;
+        } else {
+            return false;
+        }
     }
 }
 
