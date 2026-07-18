@@ -2,6 +2,7 @@ class DomController{
     sidebar = document.querySelector("#sidebar");
     body = document.querySelector("#body");
     sideBarTitle = document.createElement("h1");
+    toDoBigDisplay = document.querySelector("#item");
 
     constructor (){
         this.sideBarTitle.textContent = "Lists";
@@ -25,9 +26,12 @@ class DomController{
         listTitle.textContent = ToDoList.name;
         this.body.appendChild(listTitle);
         for(let item of ToDoList.listItems){
-            let div = document.createElement("div");
-            let title = document.createElement("h2");
-            let dueDate = document.createElement("p");
+            let div = document.createElement("button");
+            div.dataset.id = item.ID;
+            let title = document.createElement("span");
+            title.classList.add("heading-style");
+            let dueDate = document.createElement("span");
+            dueDate.classList.add("paragraph-style");
 
             title.textContent = item.title;
             if (item.deadlinePassed()){
@@ -40,6 +44,56 @@ class DomController{
             div.appendChild(dueDate);
             this.body.appendChild(div);
         }
+    }
+
+    displayItem(item) {
+        this.toDoBigDisplay.replaceChildren();
+        this.toDoBigDisplay.classList.remove("hidden");
+        let div = document.createElement("div");
+        div.className = "";
+        div.classList.add("complete");
+        if (item.complete){
+            div.classList.add("yes")
+        } 
+        let btnExit = document.createElement("button");
+        btnExit.textContent = "X";
+        btnExit.id = "exit";
+
+        let title = document.createElement("h2");
+        title.textContent = item.title;
+        let desc = document.createElement("p");
+        desc.textContent = item.description;
+        let dueDate = document.createElement("p");
+        dueDate.textContent = `Due Date: ${item._dueDate.toLocaleString()}`;
+        let complete = document.createElement("p");
+        complete.textContent = "Complete: ";
+        complete.classList.add("check");
+        let noteTitle = document.createElement("p");
+        noteTitle.textContent = "Notes:";
+        let noteContent = document.createElement("p");
+        noteContent.textContent = item.notes;
+        let buttonsDiv = document.createElement("div");
+        let btnDelete = document.createElement("button");
+        btnDelete.textContent = "Delete item";
+        btnDelete.id = "delete";
+        let btnComplete = document.createElement("button");
+        btnComplete.textContent = "Mark as complete";
+        btnComplete.id = "complete";
+        buttonsDiv.appendChild(btnDelete);
+        buttonsDiv.appendChild(btnComplete);
+        div.appendChild(title);
+        div.appendChild(desc);
+        div.appendChild(dueDate);
+        div.appendChild(complete);
+        div.appendChild(noteTitle);
+        div.appendChild(noteContent);
+        div.appendChild(buttonsDiv);
+        this.toDoBigDisplay.appendChild(div);
+        this.toDoBigDisplay.appendChild(btnExit);
+    }
+
+    hideItem(){
+        this.toDoBigDisplay.classList.add("hidden");
     }
 }
 

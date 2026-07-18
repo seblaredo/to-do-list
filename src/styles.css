@@ -72,7 +72,7 @@ body {
     padding-right: 20px;
 }
 
-#body p {
+#body p, #item p, .paragraph-style {
     font-size: clamp(1.5rem, 2vw, 3rem);;
 }
 
@@ -80,15 +80,87 @@ body {
     font-size: clamp(1.5rem, 3vw, 3rem);
 }
 
-#body h2 {
+h2 {
     font-size: clamp(1.5rem, 2.2vw, 3rem);
 }
 
-#body >div {
+#body >button {
     padding-top: 5px;
     padding-bottom: 5px;
+    background-color: transparent;
+    border: 0;
+    text-align: left;
 }
 
-#body > div:hover {
+#body > button:hover {
     background-color: aliceblue;
+}
+
+#item {
+    position: fixed;
+    background-color: blanchedalmond;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#item > div {
+    width: 60%;
+    background-color: aqua;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#item > div > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#item > div > div button {
+    height: 30px;
+    background-color: rgb(180, 214, 214);
+    border-radius: 7px;
+    border: 0;
+}
+
+.complete.yes .check::after {
+    content: "Y";
+}
+
+.complete .check::after {
+    content: "N";
+}
+
+#exit {
+    position: fixed;
+    width: 5vw;
+    height: 5vw;
+    right: 20px;
+    top: 20px;
+    background-color: #ccc;
+    border: 0;
+    border-radius: 2.5vw;
+    font-size: 2vw;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.heading-style {
+    font-size: clamp(1.5rem, 3vw, 3rem);
+    font-weight: bold;
+    display: block;
+}
+
+span {
+    pointer-events: none;
 }
