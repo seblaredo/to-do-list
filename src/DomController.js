@@ -28,6 +28,7 @@ class DomController{
         for(let item of ToDoList.listItems){
             let div = document.createElement("button");
             div.dataset.id = item.ID;
+            if (item.complete === true){div.classList.add("complete")};
             let title = document.createElement("span");
             title.classList.add("heading-style");
             let dueDate = document.createElement("span");
@@ -76,9 +77,11 @@ class DomController{
         let btnDelete = document.createElement("button");
         btnDelete.textContent = "Delete item";
         btnDelete.id = "delete";
+        btnDelete.dataset.id = item.ID;
         let btnComplete = document.createElement("button");
         btnComplete.textContent = "Mark as complete";
         btnComplete.id = "complete";
+        btnComplete.dataset.id = item.ID;
         buttonsDiv.appendChild(btnDelete);
         buttonsDiv.appendChild(btnComplete);
         div.appendChild(title);

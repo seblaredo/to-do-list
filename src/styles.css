@@ -80,6 +80,11 @@ body {
     font-size: clamp(1.5rem, 3vw, 3rem);
 }
 
+#body > .complete {
+    text-decoration: line-through;
+    color: #ccc;
+}
+
 h2 {
     font-size: clamp(1.5rem, 2.2vw, 3rem);
 }
