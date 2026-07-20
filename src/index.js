@@ -13,4 +13,3 @@ console.log(controller);
 controller.createNewList("Projects");
 controller.addItemToList(new ToDo("First step", "Bunch of stuff for desc", "2026-07-23T12:00", "no notes"), 1);
 controller.addItemToList(new ToDo("Second step", "Bunch of stuff for desc", "2026-07-23T12:00", "no notes"), 1);
-controller.deleteList(controller.toDoLists[1].ID);

@@ -3,6 +3,7 @@ class DomController{
     body = document.querySelector("#body");
     sideBarTitle = document.createElement("h1");
     toDoBigDisplay = document.querySelector("#item");
+    newListDisplay = document.querySelector("#newList");
 
     constructor (){
         this.sideBarTitle.textContent = "Lists";
@@ -18,6 +19,10 @@ class DomController{
             btn.textContent = item.name;
             this.sidebar.appendChild(btn);
         }
+        const btnNewTodo = document.createElement("button");
+        btnNewTodo.id = "new";
+        btnNewTodo.textContent = "New Todo List";
+        this.sidebar.appendChild(btnNewTodo);
     }
 
     updateToDos(ToDoList){
@@ -97,6 +102,32 @@ class DomController{
 
     hideItem(){
         this.toDoBigDisplay.classList.add("hidden");
+    }
+
+    displayNewListForm(){
+        this.newListDisplay.replaceChildren();
+        let div = this.newListDisplay;
+        div.classList.remove("hidden");
+        let form = document.createElement("form");
+        let label = document.createElement("label");
+        label.htmlFor = "list";
+        label.textContent = "List name?";
+        let input = document.createElement("input");
+        input.type = "text";
+        input.id = "list";
+        input.name = "list";
+        let btn = document.createElement("button");
+        btn.textContent = "Submit!";
+        btn.type = "button";
+        form.appendChild(label);
+        form.appendChild(input);
+        form.appendChild(btn);
+        div.appendChild(form);
+
+    }
+
+    hideListForm(){
+        this.newListDisplay.classList.add("hidden");
     }
 }
 

@@ -7,6 +7,7 @@ class LogicController {
     sidebar = document.querySelector("#sidebar");
     body = document.querySelector("#body");
     itemDisplay = document.querySelector("#item");
+    newTodoListForm = document.querySelector("#newList");
 
     constructor(){
         this.currentIndex = 0;
@@ -17,10 +18,12 @@ class LogicController {
         
         this.addItemToList(new ToDo("Example!", "An example of a future to do!", add(new Date(), {days: 3}), "Example notes!"), this.currentListIndex);
         this.sidebar.addEventListener('click',(e)=>{
-            if (e.target.tagName === "BUTTON"){
+            if (e.target.tagName === "BUTTON" && e.target.id !== "new"){
                 this.currentListID = e.target.dataset.id;
                 this.currentListIndex = this.getListIndex(e.target.dataset.id);
                 this.domController.updateToDos(this.toDoLists[this.currentListIndex])
+            } else if (e.target.tagName === "BUTTON"){
+                this.domController.displayNewListForm();
             }
         });
         this.body.addEventListener('click', (e)=>{
@@ -43,7 +46,16 @@ class LogicController {
                 this.domController.hideItem();
             }
         });
-    
+        this.newTodoListForm.addEventListener('submit', (e)=>{
+            e.preventDefault();
+        });
+        this.newTodoListForm.addEventListener('click', (e)=>{
+            if (e.target.tagName === "BUTTON"){
+                let listName = document.querySelector("#newList form input");
+                this.createNewList(listName.value);
+                this.domController.hideListForm();
+            }
+        });
     }
 
     addItemToList(item, index){
