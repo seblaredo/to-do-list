@@ -86,11 +86,6 @@ class LogicController {
         this.populateLocalStorage();
     }
 
-    addItemToListFromList(item, list){
-        let listIndex = this.toDoLists.findIndex(item => item.ID === list.ID);
-        this.addItemToList(item, listIndex);
-    }
-
     deleteItemFromList(itemID, listID) {
         let listIndex = this.toDoLists.findIndex((item) => item.ID === listID);
         let itemIndex = this.toDoLists[listIndex].listItems.findIndex(item => item.ID === itemID);
@@ -125,20 +120,15 @@ class LogicController {
         localStorage.clear();
         if (this.storageAvailable("localStorage")) {
             for (let toDoList of this.toDoLists) {
-                localStorage.setItem(toDoList.name, JSON.stringify(toDoList));
+                localStorage.setItem("storedToDoLists", JSON.stringify(this.toDoLists));
             }
         }
     }
 
     retrieveLocalStorage() {
         if (this.storageAvailable("localStorage")) {
-                let keys = Object.keys(localStorage),
-                i = keys.length;
-                let noMethodsList = [];
-            while (i--) {
-                noMethodsList.push(JSON.parse(localStorage.getItem(keys[i])));
-                console.log(JSON.parse(localStorage.getItem(keys[i])));
-            }
+            let noMethodsList = JSON.parse(localStorage.getItem("storedToDoLists"));
+            console.log(noMethodsList);
             for (let r = 0; r<noMethodsList.length; r++){
                 this.createNewList(noMethodsList[r].name)
                 for(let c = 0; c<noMethodsList[r].listItems.length; c++){
