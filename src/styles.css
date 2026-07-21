@@ -107,7 +107,7 @@ body {
     font-size: clamp(1.5rem, 3vw, 3rem);
 }
 
-#body > .complete {
+#body > .complete span {
     text-decoration: line-through;
     color: #ccc;
 }
@@ -164,12 +164,15 @@ h2 {
 }
 
 .complete.yes .check::after {
-    content: "Y";
+    content: url(assets/imgs/done.svg);
+    vertical-align: middle;
 }
 
 .complete .check::after {
-    content: "N";
+    content: url(assets/imgs/close.svg);
+    vertical-align: middle;
 }
+
 
 #exit {
     position: fixed;
@@ -244,5 +247,14 @@ form #new {
 
 button {
     color: inherit;
+}
+
+#sidebar > div > button#delete {
+    background-image: url(assets/imgs/delete.svg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100%;
+    aspect-ratio: 1/1;
 }
 

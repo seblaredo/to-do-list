@@ -21,7 +21,6 @@ class DomController{
             btn.dataset.id = item.ID;
             btn.textContent = item.name;
             delBtn.dataset.id = item.ID;
-            delBtn.textContent = "Del";
             delBtn.id = "delete";
             div.appendChild(btn);
             div.appendChild(delBtn);
@@ -102,7 +101,7 @@ class DomController{
         btnDelete.id = "delete";
         btnDelete.dataset.id = item.ID;
         let btnComplete = document.createElement("button");
-        btnComplete.textContent = "Mark as complete";
+        btnComplete.textContent = "Change complete status";
         btnComplete.id = "complete";
         btnComplete.dataset.id = item.ID;
         buttonsDiv.appendChild(btnDelete);
