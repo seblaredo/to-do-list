@@ -1,260 +1,261 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Roboto', 'Times New Roman', Times, serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Roboto", "Times New Roman", Times, serif;
 }
 
 :root {
-    --main-purple: #63549F;
-    --light-purple: #8A78B7;
-    --black: #111209;
-    --dark-purple: #231C40;
-    --blue: #6B75C9;
-    --white: #EAE2ED;
+  --main-purple: #63549f;
+  --light-purple: #8a78b7;
+  --black: #111209;
+  --dark-purple: #231c40;
+  --blue: #6b75c9;
+  --white: #eae2ed;
 }
 
 html {
-    font-size: 16px;
+  font-size: 16px;
 }
 
 body {
-    display: grid;
-    width: 100vw;
-    height: 100vh;
-    grid-template: 1fr 8fr/1fr 3fr;
-    color: var(--white);
+  display: grid;
+  width: 100vw;
+  height: 100vh;
+  grid-template: 1fr 8fr/1fr 3fr;
+  color: var(--white);
 }
 
 #header {
-    background-color: var(--black);
-    grid-column: 1/3;
-    display: flex;
-    align-items: center;
-    justify-content: left;
-    padding-left: 20px;
+  background-color: var(--black);
+  grid-column: 1/3;
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  padding-left: 20px;
 }
 
 #header > p {
-    font-size: clamp(1.5rem, 2vw, 3rem);
+  font-size: clamp(1.5rem, 2vw, 3rem);
 }
 
 #sidebar {
-    background-color: var(--dark-purple);
-    display: flex;
-    gap: 10px;
-    flex-direction: column;
-    padding-top: 20px;
-    overflow-y: auto;
+  background-color: var(--dark-purple);
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+  padding-top: 20px;
+  overflow-y: auto;
 }
 
 #sidebar > h1 {
-    font-size: clamp(1.5rem, 3vw, 3rem);
-    padding-left: 20px;
+  font-size: clamp(1.5rem, 3vw, 3rem);
+  padding-left: 20px;
 }
 
-#sidebar > div{
-    display: grid;
-    grid-template-columns: 4fr 1fr;
-    grid-auto-rows: 1fr;
-    align-items: center;
-    align-content: center;
-    justify-content: center;
-    justify-items: left;
-    padding-left:20px;
-    row-gap: 10px;
+#sidebar > div {
+  display: grid;
+  grid-template-columns: 4fr 1fr;
+  grid-auto-rows: 1fr;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  justify-items: left;
+  padding-left: 20px;
+  row-gap: 10px;
 }
 
 #sidebar > div > button {
-    background-color: transparent;
-    border: 0;
-    font-size: clamp(1.5rem, 2vw, 3rem);
-    text-align: left;
+  background-color: transparent;
+  border: 0;
+  font-size: clamp(1.5rem, 2vw, 3rem);
+  text-align: left;
 }
 
 #sidebar > div > .delete {
-    justify-self: end;
-    padding-right: 20px;
+  justify-self: end;
+  padding-right: 20px;
 }
 
-#sidebar > div> button:hover {
-    background-color: var(--blue);
+#sidebar > div > button:hover {
+  background-color: var(--blue);
 }
 
-#sidebar >div >button:active {
-    background-color: var(--black);
+#sidebar > div > button:active {
+  background-color: var(--black);
 }
 
 #body {
-    background-color: var(--main-purple);
-    display: flex;
-    flex-direction: column;
-    row-rule: 1px solid var(--light-purple);
-    overflow-y: auto;
-    padding-top: 20px;
-    padding-left: 20px;
-    padding-right: 20px;
-
+  background-color: var(--main-purple);
+  display: flex;
+  flex-direction: column;
+  row-rule: 1px solid var(--light-purple);
+  overflow-y: auto;
+  padding-top: 20px;
+  padding-left: 20px;
+  padding-right: 20px;
 }
 
-#body p, #item p, .paragraph-style {
-    font-size: clamp(1.5rem, 2vw, 3rem);;
+#body p,
+#item p,
+.paragraph-style {
+  font-size: clamp(1.5rem, 2vw, 3rem);
 }
 
 #body h1 {
-    font-size: clamp(1.5rem, 3vw, 3rem);
+  font-size: clamp(1.5rem, 3vw, 3rem);
 }
 
 #body > .complete span {
-    text-decoration: line-through;
-    color: #ccc;
+  text-decoration: line-through;
+  color: #ccc;
 }
 
 h2 {
-    font-size: clamp(1.5rem, 2.2vw, 3rem);
+  font-size: clamp(1.5rem, 2.2vw, 3rem);
 }
 
-#body >button {
-    padding-top: 5px;
-    padding-bottom: 5px;
-    background-color: transparent;
-    border: 0;
-    text-align: left;
+#body > button {
+  padding-top: 5px;
+  padding-bottom: 5px;
+  background-color: transparent;
+  border: 0;
+  text-align: left;
 }
 
 #body > button:hover {
-    background-color: var(--light-purple);
+  background-color: var(--light-purple);
 }
 
 #item {
-    position: fixed;
-    background-color: var(--light-purple);
-    width: 100vw;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  position: fixed;
+  background-color: var(--light-purple);
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 #item > div {
-    width: 60%;
-    background-color: var(--main-purple);
-    padding: 20px;
-    border-radius: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  width: 60%;
+  background-color: var(--main-purple);
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 #item > div > div {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
 }
 
-#item > div > div button, #newList button {
-    height: 30px;
-    background-color: var(--blue);
-    border-radius: 7px;
-    border: 0;
-    padding: 5px;
+#item > div > div button,
+#newList button {
+  height: 30px;
+  background-color: var(--blue);
+  border-radius: 7px;
+  border: 0;
+  padding: 5px;
 }
 
 .complete.yes .check::after {
-    content: url(assets/imgs/done.svg);
-    vertical-align: middle;
+  content: url(assets/imgs/done.svg);
+  vertical-align: middle;
 }
 
 .complete .check::after {
-    content: url(assets/imgs/close.svg);
-    vertical-align: middle;
+  content: url(assets/imgs/close.svg);
+  vertical-align: middle;
 }
 
-
 #exit {
-    position: fixed;
-    width: 5vw;
-    height: 5vw;
-    right: 20px;
-    top: 20px;
-    background-color: #ccc;
-    border: 0;
-    border-radius: 2.5vw;
-    font-size: 2vw;
+  position: fixed;
+  width: 5vw;
+  height: 5vw;
+  right: 20px;
+  top: 20px;
+  background-color: #ccc;
+  border: 0;
+  border-radius: 2.5vw;
+  font-size: 2vw;
 }
 
 .hidden {
-    opacity: 0;
-    pointer-events: none;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .heading-style {
-    font-size: clamp(1.5rem, 3vw, 3rem);
-    font-weight: bold;
-    display: block;
+  font-size: clamp(1.5rem, 3vw, 3rem);
+  font-weight: bold;
+  display: block;
 }
 
 span {
-    pointer-events: none;
+  pointer-events: none;
 }
 
 #newList {
-    position: fixed;
-    background-color: var(--light-purple);
-    width: 100vw;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  position: fixed;
+  background-color: var(--light-purple);
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 form {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    font-size: clamp(1.5rem, 2vw, 3rem);
-    gap: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(1.5rem, 2vw, 3rem);
+  gap: 10px;
 }
 
-input, textarea {
-    font-size: clamp(1.5rem, 2vw, 3rem);
-    text-align: center;
-    border: 0;
-    border-radius: 5px;
-    box-shadow: 0;
-    resize: none;
-    overflow-y: scroll;
+input,
+textarea {
+  font-size: clamp(1.5rem, 2vw, 3rem);
+  text-align: center;
+  border: 0;
+  border-radius: 5px;
+  box-shadow: 0;
+  resize: none;
+  overflow-y: scroll;
 }
 
 #new {
-    background-color: var(--blue);
-    border: 0;
-    height: 30px;
+  background-color: var(--blue);
+  border: 0;
+  height: 30px;
 }
 
 #newToDo {
-    font-size: clamp(1rem, 1.5vw, 2rem);
+  font-size: clamp(1rem, 1.5vw, 2rem);
 }
 
 form #new {
-    border-radius: 5px;
-    padding: 5px;
+  border-radius: 5px;
+  padding: 5px;
 }
 
 button {
-    color: inherit;
+  color: inherit;
 }
 
 #sidebar > div > button#delete {
-    background-image: url(assets/imgs/delete.svg);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    height: 100%;
-    aspect-ratio: 1/1;
+  background-image: url(assets/imgs/delete.svg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100%;
+  aspect-ratio: 1/1;
 }
-
