@@ -13,12 +13,20 @@ class DomController{
     updateLists(listsArray) {
         this.sidebar.replaceChildren();
         this.sidebar.appendChild(this.sideBarTitle);
+        let div = document.createElement("div");
+        div.classList.add("list");
         for(const item of listsArray){
             let btn = document.createElement("button");
+            let delBtn = document.createElement("button");
             btn.dataset.id = item.ID;
             btn.textContent = item.name;
-            this.sidebar.appendChild(btn);
+            delBtn.dataset.id = item.ID;
+            delBtn.textContent = "Del";
+            delBtn.id = "delete";
+            div.appendChild(btn);
+            div.appendChild(delBtn);
         }
+        this.sidebar.appendChild(div);
         const btnNewTodo = document.createElement("button");
         btnNewTodo.id = "new";
         btnNewTodo.textContent = "New Todo List";
@@ -50,6 +58,10 @@ class DomController{
             div.appendChild(dueDate);
             this.body.appendChild(div);
         }
+        let newToDo = document.createElement("button");
+        newToDo.id = "newToDo";
+        newToDo.textContent = "New to do!";
+        this.body.appendChild(newToDo);
     }
 
     displayItem(item) {
@@ -70,7 +82,13 @@ class DomController{
         let desc = document.createElement("p");
         desc.textContent = item.description;
         let dueDate = document.createElement("p");
-        dueDate.textContent = `Due Date: ${item._dueDate.toLocaleString()}`;
+        dueDate.textContent = `Due Date: ${item._dueDate.toLocaleString(undefined, {
+            year: 'numeric',
+            month: 'numeric',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        })}`;
         let complete = document.createElement("p");
         complete.textContent = "Complete: ";
         complete.classList.add("check");
@@ -128,6 +146,54 @@ class DomController{
 
     hideListForm(){
         this.newListDisplay.classList.add("hidden");
+    }
+
+    displayNewToDo(){
+        this.newListDisplay.replaceChildren();
+        let form = document.createElement("form");
+        let labelTitle = document.createElement("label");
+        labelTitle.htmlFor = "title";
+        labelTitle.textContent = "Title:";
+        form.appendChild(labelTitle);
+        let inputTitle = document.createElement("input");
+        inputTitle.type = "text";
+        inputTitle.id = "title";
+        inputTitle.name = "title";
+        form.appendChild(inputTitle);
+        let labelDesc = document.createElement("label");
+        labelDesc.htmlFor = "description";
+        labelDesc.textContent = "Description:";
+        form.appendChild(labelDesc);
+        let inputDesc = document.createElement("input");
+        inputDesc.type = "text";
+        inputDesc.id = "description";
+        inputDesc.name = "description";
+        form.appendChild(inputDesc);
+        let labelDueDate = document.createElement("label");
+        labelDueDate.htmlFor="dueDate";
+        labelDueDate.textContent = "Due date:";
+        form.appendChild(labelDueDate);
+        let inputDueDate = document.createElement("input");
+        inputDueDate.type = "datetime-local";
+        inputDueDate.id = "dueDate";
+        inputDueDate.name = "dueDate";
+        form.appendChild(inputDueDate);
+        let labelNotes = document.createElement("label");
+        labelNotes.htmlFor = "notes";
+        labelNotes.textContent = "Notes:";
+        form.appendChild(labelNotes);
+        let inputNotes = document.createElement("textarea");
+        inputNotes.id = "notes";
+        inputNotes.name = "notes";
+        inputNotes.rows = "6";
+        form.appendChild(inputNotes);
+        let btnSubmit = document.createElement("button");
+        btnSubmit.type = "button";
+        btnSubmit.textContent = "Create!";
+        btnSubmit.id = "new";
+        form.appendChild(btnSubmit);
+        this.newListDisplay.appendChild(form);
+        this.newListDisplay.classList.remove("hidden");
     }
 }
 
